@@ -23,6 +23,15 @@ export default function SwipeDeck() {
     if (!blocked && current) void session.save([...history, { profileId: current.id, type }]);
   }
   function undo() { if (!blocked && history.length) void session.save(history.slice(0, -1)); }
+  function handleKeyDown(event) {
+    if (event.repeat || event.target !== event.currentTarget) return;
+    const actions = { ArrowLeft: "PASS", ArrowRight: "LIKE", ArrowUp: "SUPER" };
+    if (actions[event.key]) {
+      event.preventDefault(); swipe(actions[event.key]);
+    } else if (event.key === "Backspace") {
+      event.preventDefault(); undo();
+    }
+  }
   return <section aria-labelledby="swipe-title">
     <h2 id="swipe-title">Hen Ho Nhung Khong Yeu</h2>
     <p>Classroom card game. Decisions are saved to MongoDB.</p>
@@ -31,7 +40,7 @@ export default function SwipeDeck() {
     {(profiles.error || session.error || session.postError || invalid) &&
       <p role="alert">{profiles.error || session.error || session.postError || "Deck data no longer matches the profiles."}</p>}
     <button type="button" disabled={session.posting} onClick={() => { profiles.reload(); session.reload(); }}>Reload saved deck</button>
-    <section className="card" aria-label="Swipe card" tabIndex={0} aria-busy={session.posting}>
+    <section className="card" aria-label="Swipe card" tabIndex={0} aria-busy={session.posting} onKeyDown={handleKeyDown}>
       {current ? <><h3>{current.name}</h3><p>{current.bio}</p></> :
         !blocked && <p>All cards reviewed. Undo is still available.</p>}
     </section>
