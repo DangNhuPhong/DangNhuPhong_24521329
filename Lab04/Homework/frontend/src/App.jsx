@@ -1,4 +1,7 @@
+import { lazy, Suspense } from "react";
 import { NavLink, Outlet, Route, Routes } from "react-router";
+
+const PhotoGalleryLayout = lazy(() => import("./gallery/PhotoGalleryLayout.jsx"));
 
 function Layout() {
   return <>
@@ -18,7 +21,11 @@ function Layout() {
 export default function App() {
   return <Routes><Route path="/" element={<Layout />}>
     <Route index element={<p>Choose a homework module.</p>} />
-    <Route path="gallery" element={<p>Gallery pending.</p>} />
+    <Route path="gallery" element={
+      <Suspense fallback={<p role="status">Loading gallery…</p>}>
+        <PhotoGalleryLayout />
+      </Suspense>
+    } />
     <Route path="swipe" element={<p>Swipe pending.</p>} />
     <Route path="dossier/:playerID" element={<p>Dossier pending.</p>} />
     <Route path="*" element={<h2>404 Page not found</h2>} />
