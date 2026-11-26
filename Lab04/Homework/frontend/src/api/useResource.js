@@ -9,7 +9,11 @@ export function useResource(url) {
   useEffect(() => {
     const controller = new AbortController();
     async function load() {
-      setState({ url, data: null, offsetMs: 0, loading: true, error: "" });
+      setState((previous) => ({
+        url, data: previous.url === url ? previous.data : null,
+        offsetMs: previous.url === url ? previous.offsetMs : 0,
+        loading: true, error: "",
+      }));
       try {
         const result = await request(url, { signal: controller.signal });
         if (!controller.signal.aborted) {
@@ -17,7 +21,7 @@ export function useResource(url) {
         }
       } catch (error) {
         if (!controller.signal.aborted) {
-          setState({ url, data: null, offsetMs: 0, loading: false, error: error.message });
+          setState((previous) => ({ ...previous, loading: false, error: error.message }));
         }
       }
     }
