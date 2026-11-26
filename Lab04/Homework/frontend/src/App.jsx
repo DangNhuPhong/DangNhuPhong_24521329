@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { NavLink, Outlet, Route, Routes } from "react-router";
 
 const PhotoGalleryLayout = lazy(() => import("./gallery/PhotoGalleryLayout.jsx"));
+const SwipeDeck = lazy(() => import("./swipe/SwipeDeck.jsx"));
 
 function Layout() {
   return <>
@@ -26,7 +27,7 @@ export default function App() {
         <PhotoGalleryLayout />
       </Suspense>
     } />
-    <Route path="swipe" element={<p>Swipe pending.</p>} />
+    <Route path="swipe" element={<Suspense fallback={<p role="status">Loading swipe deck…</p>}><SwipeDeck /></Suspense>} />
     <Route path="dossier/:playerID" element={<p>Dossier pending.</p>} />
     <Route path="*" element={<h2>404 Page not found</h2>} />
   </Route></Routes>;
