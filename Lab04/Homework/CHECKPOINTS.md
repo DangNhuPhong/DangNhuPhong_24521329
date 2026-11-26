@@ -4,7 +4,7 @@
 |---|---|---|
 | Frontend unit tests | Pass | 4 tests, npm test |
 | Backend unit tests | Pass | 5 tests, npm test |
-| API acceptance tests | Pending | |
+| API acceptance tests | Pass | 2 tests against MongoDB Atlas, npm run test:api |
 | Frontend lint and build | Pass | npm run lint and npm run build |
 | Gallery category and photo URL deep link | Pending | |
 | Dialog Escape, focus trap and focus return | Pending | |
