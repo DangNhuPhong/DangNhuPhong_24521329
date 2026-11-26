@@ -3,6 +3,7 @@ import { NavLink, Outlet, Route, Routes } from "react-router";
 
 const PhotoGalleryLayout = lazy(() => import("./gallery/PhotoGalleryLayout.jsx"));
 const SwipeDeck = lazy(() => import("./swipe/SwipeDeck.jsx"));
+const FairPlayAppealPortal = lazy(() => import("./tribunal/FairPlayAppealPortal.jsx"));
 
 function Layout() {
   return <>
@@ -28,7 +29,7 @@ export default function App() {
       </Suspense>
     } />
     <Route path="swipe" element={<Suspense fallback={<p role="status">Loading swipe deck…</p>}><SwipeDeck /></Suspense>} />
-    <Route path="dossier/:playerID" element={<p>Dossier pending.</p>} />
+    <Route path="dossier/:playerID" element={<Suspense fallback={<p role="status">Loading appeal portal…</p>}><FairPlayAppealPortal /></Suspense>} />
     <Route path="*" element={<h2>404 Page not found</h2>} />
   </Route></Routes>;
 }
