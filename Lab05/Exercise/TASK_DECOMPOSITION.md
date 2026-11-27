@@ -1,0 +1,62 @@
+# Lab 5 Exercise Tasks
+
+Checks mark completed implementation and verification; unchecked items need implementation or service/browser verification.
+
+- [x] 01. ignore dependencies and local secrets
+- [ ] 02. scaffold React frontend
+- [x] 03. add frontend test script
+- [x] 04. initialize backend package
+- [x] 05. install backend dependencies
+- [x] 06. add backend dev script
+- [x] 07. implement pure app reducer
+- [x] 08. test reducer purity and filter reset
+- [x] 09. define split app contexts
+- [x] 10. implement app provider
+- [ ] 11. mount app provider
+- [x] 12. isolate theme toggle from page state
+- [x] 13. add evidence fixtures
+- [x] 14. derive filtered evidence pagination
+- [ ] 15. mount evidence dashboard
+- [ ] 16. style responsive dashboard
+- [ ] 17. add local reel fixtures
+- [ ] 18. create vertical reel layout
+- [ ] 19. mount demo reel feed
+- [ ] 20. manage reel playback lifecycle
+- [ ] 21. add accessible telemetry ticker
+- [ ] 22. define numeric evidence reel model
+- [ ] 23. add reel listing route
+- [ ] 24. mount reels API
+- [ ] 25. add database environment template
+- [ ] 26. seed demo reels
+- [ ] 27. increment endorsements atomically
+- [ ] 28. proxy frontend API requests
+- [ ] 29. add JSON request helper
+- [ ] 30. load reels and handle endorsements
+- [ ] 31. mount persisted reel feed
+- [ ] 32. install frontend chat dependencies
+- [ ] 33. add frontend chat environment template
+- [ ] 34. initialize modular Firebase authentication
+- [ ] 35. subscribe to rooms with socket cleanup
+- [ ] 36. install backend chat dependencies
+- [ ] 37. add server chat environment template
+- [ ] 38. verify Firebase ID tokens
+- [ ] 39. define room message model
+- [ ] 40. define room message routes
+- [ ] 41. mount authenticated message API
+- [ ] 42. define message insert broadcasting
+- [ ] 43. start and close message change stream
+- [ ] 44. build room chat interface
+- [ ] 45. mount realtime chat tab
+- [ ] 46. add browser tool registration lifecycle
+- [ ] 47. define read-only evidence search
+- [ ] 48. register evidence search in app
+- [ ] 49. define confirmation gated message tool
+- [ ] 50. register message tool in chat room
+- [ ] 51. describe WebMCP tools
+- [ ] 52. install Lucide icons
+- [ ] 53. polish theme toggle controls
+- [ ] 54. define engineering rules
+- [ ] 55. track exercise tasks
+- [ ] 56. record exercise verification
+- [ ] 57. document AI failure audit
+- [ ] 58. document exercise setup and demo
