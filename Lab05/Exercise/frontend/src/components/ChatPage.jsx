@@ -3,6 +3,7 @@ import { onAuthStateChanged, signInWithPopup, signOut } from "firebase/auth";
 import { auth, googleProvider } from "../lib/firebase.js";
 import { request } from "../lib/api.js";
 import { useRealtimeRoom } from "../hooks/useRealtimeRoom.js";
+import { useSupportMessageMcp } from "../hooks/useSupportMessageMcp.js";
 
 function mergeMessages(state, action) {
   const messages = new Map(state.map((row) => [row._id, row]));
@@ -12,6 +13,7 @@ function mergeMessages(state, action) {
 }
 
 function ChatRoom({ roomId, user }) {
+  useSupportMessageMcp(roomId);
   const [rows, dispatch] = useReducer(mergeMessages, []);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
