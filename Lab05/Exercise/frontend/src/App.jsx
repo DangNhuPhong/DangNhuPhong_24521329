@@ -1,7 +1,6 @@
 import EvidenceGrid from "./components/EvidenceGrid.jsx";
 import ThemeToggle from "./components/ThemeToggle.jsx";
-import Reels from "./components/Reels.jsx";
-import { demoClips } from "./data/demoClips.js";
+import ReelsPage from "./components/ReelsPage.jsx";
 import { useAppDispatch, useAppState } from "./context/appContexts.js";
 
 export default function App() {
@@ -19,7 +18,7 @@ export default function App() {
       </nav>
     </header>
     <main>{activeTab === "evidence" && <EvidenceGrid />}
-      {activeTab === "reels" && <Reels clips={demoClips.slice(0, 3)} />}
+      {activeTab === "reels" && <ReelsPage />}
     </main>
   </>;
 }
