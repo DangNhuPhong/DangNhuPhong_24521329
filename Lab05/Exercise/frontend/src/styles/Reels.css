@@ -2,3 +2,8 @@
 .reel-card { position: relative; height: 100%; scroll-snap-align: start; background: #111; color: white; }
 .reel-card video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .reel-overlay { position: absolute; inset: auto 1rem 1rem; padding: 1rem; background: rgb(0 0 0 / 80%); }
+.ticker { overflow: hidden; white-space: nowrap; }
+.ticker span { display: inline-block; animation: marquee 8s linear infinite alternate; }
+.ticker [data-paused="true"] { animation-play-state: paused; }
+@keyframes marquee { to { transform: translate3d(2rem, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { .ticker span { animation: none; } }

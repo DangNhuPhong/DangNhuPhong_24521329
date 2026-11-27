@@ -5,6 +5,7 @@ function ReelCard({ clip, feedRef, onEndorse, busy }) {
   const cardRef = useRef(null);
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(false);
+  const [pausedTicker, setPausedTicker] = useState(false);
   useEffect(() => {
     const video = videoRef.current;
     const observer = new IntersectionObserver(([entry]) => {
@@ -26,6 +27,8 @@ function ReelCard({ clip, feedRef, onEndorse, busy }) {
       preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
     <section className="reel-overlay" aria-label={clip.title}>
       <h2>{clip.title}</h2>
+      <p className="ticker"><span data-paused={pausedTicker}>{clip.tag} · {clip.fps} FPS</span></p>
+      <button aria-pressed={pausedTicker} onClick={() => setPausedTicker((v) => !v)}>Pause ticker</button>
       <button aria-pressed={playing} onClick={togglePlayback}>Toggle playback</button>
       {onEndorse && <button disabled={busy} onClick={() => onEndorse(clip._id)}>
         Endorse ({clip.endorsements})
