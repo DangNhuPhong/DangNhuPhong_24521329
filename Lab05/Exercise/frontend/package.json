@@ -11,6 +11,8 @@
     "test": "node --test"
   },
   "dependencies": {
+    "firebase": "^11.10.0",
+    "pusher-js": "^8.6.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
