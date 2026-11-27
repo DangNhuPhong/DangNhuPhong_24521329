@@ -1,0 +1,13 @@
+# Lab 5 Evidence Workspace
+
+searchEvidenceClips({ player: string }) reads public classroom clip metadata.
+sendSupportMessage({ roomId: string, message: string }) posts only after explicit
+user confirmation of room and text. Firebase sign-in is required.
+Messages must contain 1–500 characters. Rooms: evidence, general.
+
+GET /api/v2/reels
+PATCH /api/v2/reels/:id/endorse
+GET /api/v2/chat/rooms/:roomId/messages
+POST /api/v2/chat/rooms/:roomId/messages (Firebase ID token required)
+
+No application-level rate limit is configured in this demo.
