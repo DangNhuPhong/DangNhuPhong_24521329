@@ -5,6 +5,7 @@ function ReelCard({ clip, feedRef, onEndorse, busy }) {
   const cardRef = useRef(null);
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(true);
   const [pausedTicker, setPausedTicker] = useState(false);
   useEffect(() => {
     const video = videoRef.current;
@@ -23,13 +24,16 @@ function ReelCard({ clip, feedRef, onEndorse, busy }) {
   }
 
   return <article className="reel-card" ref={cardRef}>
-    <video ref={videoRef} src={clip.videoUrl} muted playsInline loop
+    <video ref={videoRef} src={clip.videoUrl} muted={muted} playsInline loop
       preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
     <section className="reel-overlay" aria-label={clip.title}>
       <h2>{clip.title}</h2>
       <p className="ticker"><span data-paused={pausedTicker}>{clip.tag} · {clip.fps} FPS</span></p>
       <button aria-pressed={pausedTicker} onClick={() => setPausedTicker((v) => !v)}>Pause ticker</button>
       <button aria-pressed={playing} onClick={togglePlayback}>Toggle playback</button>
+      <button type="button" onClick={() => setMuted((value) => !value)}>
+        {muted ? "Unmute" : "Mute"}
+      </button>
       {onEndorse && <button disabled={busy} onClick={() => onEndorse(clip._id)}>
         Endorse ({clip.endorsements})
       </button>}
