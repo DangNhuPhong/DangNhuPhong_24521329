@@ -12,7 +12,9 @@ if (!uri) throw new Error('MONGODB_URI is required');
 await mongoose.connect(uri);
 await Promise.all([Post.init(), Upload.init()]);
 const stopRealtime = startRealtime();
-const server = createApp().listen(3006, '127.0.0.1', () => console.info('API ready on port 3006'));
+const port = Number(process.env.PORT || 3006);
+const host = process.env.PORT ? '0.0.0.0' : '127.0.0.1';
+const server = createApp().listen(port, host, () => console.info(`API ready on ${host}:${port}`));
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.once(signal, () => server.close(() => void stopRealtime().finally(() => mongoose.disconnect())));
 }

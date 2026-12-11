@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { avatarUpload, createAvatar, limitAvatar, storeAvatar } from './avatar.js';
 import { ApiError } from './httpError.js';
@@ -38,6 +39,12 @@ export function createApp(listPosts = loadPosts, verify = verifyFirebase, issue 
     res.status(result.status).json(result.post);
   });
   app.post('/api/v2/media/avatar', auth, limitAvatar, avatarUpload, createAvatar(saveAvatar));
+
+  if (process.env.SERVE_WEB === '1') {
+    const webDist = fileURLToPath(new URL('../../web/dist/', import.meta.url));
+    app.use(express.static(webDist));
+  }
+
   const errors: express.ErrorRequestHandler = (error, _req, res, next) => {
     if (res.headersSent) { next(error); return; }
     if (error instanceof ApiError) {

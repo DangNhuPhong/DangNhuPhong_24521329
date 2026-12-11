@@ -9,4 +9,6 @@ const demo = [
     mediaUrl: null, createdAt: '2026-12-01T07:00:00.000Z' },
 ];
 const app = createApp(async () => demo, async () => { throw new Error('Authentication disabled for fixture'); });
-app.listen(3006, '127.0.0.1', () => console.log('Lab 06 fixture API: http://127.0.0.1:3006'));
+const port = Number(process.env.PORT || 3006);
+const host = process.env.PORT ? '0.0.0.0' : '127.0.0.1';
+app.listen(port, host, () => console.log(`Lab 06 fixture ready on ${host}:${port}`));
