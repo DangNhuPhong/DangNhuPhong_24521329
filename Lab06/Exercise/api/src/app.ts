@@ -1,4 +1,5 @@
 import express from 'express';
+import { avatarUpload, createAvatar, limitAvatar, storeAvatar } from './avatar.js';
 import { ApiError } from './httpError.js';
 import { createPost } from './publish.js';
 import { issueUpload } from './media.js';
@@ -10,7 +11,7 @@ export const loadPosts = async () => (
   await Post.find().sort({ createdAt: -1, _id: -1 }).limit(20).lean()
 ).map(serializePost);
 
-export function createApp(listPosts = loadPosts, verify = verifyFirebase, issue = issueUpload, publish = createPost) {
+export function createApp(listPosts = loadPosts, verify = verifyFirebase, issue = issueUpload, publish = createPost, saveAvatar = storeAvatar) {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '16kb' }));
@@ -36,6 +37,7 @@ export function createApp(listPosts = loadPosts, verify = verifyFirebase, issue 
     const result = await publish(user, input.data);
     res.status(result.status).json(result.post);
   });
+  app.post('/api/v2/media/avatar', auth, limitAvatar, avatarUpload, createAvatar(saveAvatar));
   const errors: express.ErrorRequestHandler = (error, _req, res, _next) => {
     if (error instanceof ApiError) {
       res.status(error.status).json({ error: error.message });
