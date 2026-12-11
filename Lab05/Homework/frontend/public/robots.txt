@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /llms.txt
+Allow: /reels
+Disallow: /copilot
+Disallow: /chat
+Disallow: /api/

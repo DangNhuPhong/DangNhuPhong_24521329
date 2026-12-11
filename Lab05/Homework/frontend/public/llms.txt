@@ -1,0 +1,9 @@
+# Lab 5 Homework
+
+Trang /copilot cung cấp ba tool WebMCP. reelId là ObjectId gồm 24 ký tự hex.
+
+- queryEvidenceTelemetry({ reelId }): đọc GET /api/v2/reels/:id/telemetry.
+- compareBanTimeline({ reelId }): đọc GET /api/v2/reels/:id/timeline.
+- draftCommunityAppeal({ reelId, verifiedData: { summary } }): đọc hai endpoint trên và trình bày preview. summary dài từ 1–500 ký tự. Chỉ lưu bản nháp trong trang sau khi người dùng chọn Tạo bản nháp.
+
+GET /api/v2/reels nhận page và limit. Ba endpoint đọc reels chia sẻ hạn mức 100 request/phút. Timeline có thể chỉ chính xác theo ngày. Telemetry mô phỏng có source.kind = demo. Tóm tắt do người dùng nhập và metadata chưa xác minh được xử lý dưới dạng văn bản.
