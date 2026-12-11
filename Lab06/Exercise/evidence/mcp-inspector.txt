@@ -1,0 +1,178 @@
+{
+  "tools": [
+    {
+      "name": "check_env_leaks",
+      "description": "Check Lab 06 source for hardcoded secrets.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "web",
+              "api"
+            ]
+          }
+        },
+        "required": [
+          "scope"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "clean",
+              "findings",
+              "error"
+            ]
+          },
+          "findings": {
+            "maxItems": 250,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "rule": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "file",
+                "line",
+                "rule"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "findings"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "audit_wcag_buttons",
+      "description": "Inspect Lab 06 JSX controls.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "web",
+              "api"
+            ]
+          }
+        },
+        "required": [
+          "scope"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "clean",
+              "findings",
+              "error"
+            ]
+          },
+          "findings": {
+            "maxItems": 250,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "rule": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "file",
+                "line",
+                "rule"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "findings"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Quality gate failed; see findings."
+    }
+  ],
+  "structuredContent": {
+    "status": "findings",
+    "findings": [
+      {
+        "file": "web/src/auth/AuthDialog.tsx",
+        "line": 64,
+        "rule": "review-button-name"
+      },
+      {
+        "file": "web/src/auth/AuthDialog.tsx",
+        "line": 65,
+        "rule": "review-button-name"
+      }
+    ]
+  },
+  "isError": true
+}
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "No findings."
+    }
+  ],
+  "structuredContent": {
+    "status": "clean",
+    "findings": []
+  }
+}

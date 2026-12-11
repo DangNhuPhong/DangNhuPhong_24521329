@@ -1,0 +1,2 @@
+@playwright/mcp 0.0.87
+chrome-devtools-mcp 1.16.0

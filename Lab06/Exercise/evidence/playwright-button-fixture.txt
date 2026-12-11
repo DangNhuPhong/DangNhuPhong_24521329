@@ -1,0 +1,13 @@
+Before
+          - generic [ref=e43]:
+            - button "Thích" [ref=e44] [cursor=pointer]
+            - button "Xác minh (mô phỏng)" [ref=e45] [cursor=pointer]
+            - button "Chia sẻ" [ref=e46] [cursor=pointer]
+  - button [ref=e47] [cursor=pointer]
+
+After
+          - generic [ref=e43]:
+            - button "Thích" [ref=e44] [cursor=pointer]
+            - button "Xác minh (mô phỏng)" [ref=e45] [cursor=pointer]
+            - button "Chia sẻ" [ref=e46] [cursor=pointer]
+  - button "Mở chi tiết" [ref=e48] [cursor=pointer]

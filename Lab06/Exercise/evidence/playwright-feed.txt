@@ -1,0 +1,50 @@
+### Page
+- Page URL: http://localhost:5177/
+- Page Title: Bảng tin bằng chứng | Lab 06
+### Snapshot r2
+```yaml
+- main [ref=e3]:
+  - generic [ref=e4]:
+    - heading "Bảng tin bằng chứng" [level=1] [ref=e5]
+    - button "Đăng nhập" [ref=e6] [cursor=pointer]
+  - region "Stories" [ref=e7]:
+    - heading "Stories" [level=2] [ref=e8]
+    - list [ref=e9]:
+      - listitem [ref=e10]:
+        - group [ref=e11]:
+          - generic "Himass" [ref=e12] [cursor=pointer]
+      - listitem [ref=e13]:
+        - group [ref=e14]:
+          - generic "TanVuu" [ref=e15] [cursor=pointer]
+  - generic [ref=e16]:
+    - generic [ref=e18]:
+      - heading "Đăng bằng chứng" [level=2] [ref=e19]
+      - generic [ref=e20]: Chú thích
+      - textbox "Chú thích" [required] [ref=e21]
+      - generic [ref=e22]: Ảnh bằng chứng
+      - button "Ảnh bằng chứng" [ref=e23]
+      - button "Đăng bài" [ref=e24] [cursor=pointer]
+    - region "Bài đăng gần đây" [ref=e25]:
+      - heading "Bài đăng gần đây" [level=2] [ref=e26]
+      - generic [ref=e28]:
+        - article [ref=e29]:
+          - generic [ref=e30]:
+            - heading "Himass" [level=3] [ref=e31]
+            - time [ref=e32]: 15:00 1 thg 12, 2026
+          - paragraph [ref=e33]: Mô phỏng · Phòng thủ thành công ở vòng cuối.
+          - generic [ref=e34]:
+            - button "Thích" [ref=e35] [cursor=pointer]
+            - button "Xác minh (mô phỏng)" [ref=e36] [cursor=pointer]
+            - button "Chia sẻ" [ref=e37] [cursor=pointer]
+          - status
+        - article [ref=e38]:
+          - generic [ref=e39]:
+            - heading "TanVuu" [level=3] [ref=e40]
+            - time [ref=e41]: 14:00 1 thg 12, 2026
+          - paragraph [ref=e42]: Mô phỏng · Góc nhìn từ buổi đấu tập.
+          - generic [ref=e43]:
+            - button "Thích" [ref=e44] [cursor=pointer]
+            - button "Xác minh (mô phỏng)" [ref=e45] [cursor=pointer]
+            - button "Chia sẻ" [ref=e46] [cursor=pointer]
+          - status
+```
