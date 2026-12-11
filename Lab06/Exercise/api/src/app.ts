@@ -1,5 +1,7 @@
 import express from 'express';
-import { bearerGuard, verifyFirebase } from './auth.js';
+import { ApiError } from './httpError.js';
+import { issueUpload } from './media.js';
+import { bearerGuard, verifyFirebase, type Identity } from './auth.js';
 import { CreatePostSchema, SignSchema } from './contracts.js';
 import { Post, serializePost } from './post.js';
 
@@ -7,19 +9,21 @@ export const loadPosts = async () => (
   await Post.find().sort({ createdAt: -1, _id: -1 }).limit(20).lean()
 ).map(serializePost);
 
-export function createApp(listPosts = loadPosts, verify = verifyFirebase) {
+export function createApp(listPosts = loadPosts, verify = verifyFirebase, issue = issueUpload) {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '16kb' }));
   app.get('/api/health', (_req, res) => { res.json({ status: 'ok' }); });
   app.get('/api/v2/posts', async (_req, res) => { res.json({ items: await listPosts() }); });
   const auth = bearerGuard(verify);
-  app.post('/api/v2/media/sign', auth, (req, res) => {
-    if (!SignSchema.safeParse(req.body).success) {
+  app.post('/api/v2/media/sign', auth, async (req, res) => {
+    const input = SignSchema.safeParse(req.body);
+    if (!input.success) {
       res.status(400).json({ error: 'Invalid image metadata' });
       return;
     }
-    res.status(503).json({ error: 'Media service is not configured' });
+    const user: Identity = res.locals.user;
+    res.json(await issue(user.uid, input.data));
   });
   app.post('/api/v2/posts', auth, (req, res) => {
     if (!CreatePostSchema.safeParse(req.body).success) {
@@ -29,6 +33,10 @@ export function createApp(listPosts = loadPosts, verify = verifyFirebase) {
     res.status(503).json({ error: 'Post creation is not configured' });
   });
   const errors: express.ErrorRequestHandler = (error, _req, res, _next) => {
+    if (error instanceof ApiError) {
+      res.status(error.status).json({ error: error.message });
+      return;
+    }
     const status = [400, 413].includes(error.status) ? error.status : 500;
     res.status(status).json({ error: status === 500 ? 'Internal server error' : 'Invalid request body' });
   };
