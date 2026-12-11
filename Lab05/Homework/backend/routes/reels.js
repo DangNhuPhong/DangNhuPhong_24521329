@@ -1,3 +1,5 @@
+import { rateLimit } from 'express-rate-limit'
+import { compareTimeline } from '../timeline.js'
 import { Router } from 'express'
 import mongoose from 'mongoose'
 import { EvidenceReel } from '../models/EvidenceReel.js'
@@ -6,6 +8,13 @@ import { endorse } from '../endorse.js'
 import { verifyFirebaseToken } from '../middleware/verifyFirebaseToken.js'
 
 export const reels = Router()
+const reelReadLimit = rateLimit({
+  windowMs: 60_000,
+  limit: 100,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: { error: 'Too many requests' },
+})
 const summary = 'title player stage videoUrl endorsements source'
 
 function positiveInteger(raw, fallback) {
@@ -14,7 +23,7 @@ function positiveInteger(raw, fallback) {
   return Number(raw)
 }
 
-reels.get('/', async (req, res) => {
+reels.get('/', reelReadLimit, async (req, res) => {
   const page = positiveInteger(req.query.page, 1)
   const limit = positiveInteger(req.query.limit, 20)
   const skip = (page - 1) * limit
@@ -33,10 +42,17 @@ reels.param('id', (_req, res, next, id) => {
   return next()
 })
 
-reels.get('/:id/telemetry', async (req, res) => {
+reels.get('/:id/telemetry', reelReadLimit, async (req, res) => {
   const reel = await EvidenceReel.findById(req.params.id).select('telemetry source baselines').lean()
   if (!reel) return res.status(404).json({ error: 'Reel not found' })
   return res.json({ reelId: reel._id, telemetry: reel.telemetry, source: reel.source, baselines: reel.baselines })
+})
+
+reels.get('/:id/timeline', reelReadLimit, async (req, res) => {
+  const reel = await EvidenceReel.findById(req.params.id).select('publication clip').lean()
+  if (!reel) return res.status(404).json({ error: 'Reel not found' })
+  const { publication, clip } = reel
+  return res.json({ publication, clip, comparison: compareTimeline(publication, clip) })
 })
 
 reels.patch('/:id/endorse', verifyFirebaseToken, endorse(200))
