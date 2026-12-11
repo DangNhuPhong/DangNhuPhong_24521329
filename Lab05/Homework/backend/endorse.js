@@ -9,7 +9,7 @@ export async function recordEndorsement(reelId, uid) {
     if (!(await EvidenceReel.exists({ _id: reelId }).session(session))) return null
     await AppealSignature.create([{ reelId, voterHash }], { session })
     return EvidenceReel.findByIdAndUpdate(reelId, { $inc: { endorsements: 1 } },
-      { session, new: true }).select('endorsements').orFail()
+      { session, returnDocument: 'after' }).select('endorsements').orFail()
   })
 }
 

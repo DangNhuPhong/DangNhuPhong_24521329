@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { api } from '../lib/api.js'
+import ReelSeek from './ReelSeek.jsx'
 import EndorseButton from './EndorseButton.jsx'
 import RecoilTelemetryHud from './RecoilTelemetryHud.jsx'
 
@@ -26,6 +27,8 @@ export default function ReelCard({ reel, active, playing, onToggle, endorsement 
       <button type="button" onClick={onToggle}>
         {active && playing ? 'Tạm dừng' : 'Phát'} <span className="sr-only">{reel.title}</span>
       </button>
+      <ReelSeek video={video} title={reel.title}
+        onSeek={(time) => { video.current.currentTime = time }} />
       <EndorseButton reel={reel} {...endorsement} />
     </div>
   </article>

@@ -8,16 +8,19 @@ export const demoReels = [
   ['himass-demo-1', 'Himass', 'Vòng bảng (demo)', 1],
   ['tanvuu-demo-1', 'TanVuu', 'Vòng bảng (demo)', 2],
   ['himass-demo-2', 'Himass', 'Chung kết (demo)', 3],
-  ['tanvuu-demo-2', 'TanVuu', 'Chung kết (demo)', 2],
+  ['tanvuu-demo-2', 'TanVuu', 'Chung kết (demo)', 'pacing'],
 ].map(([slug, player, stage, clip], index) => {
-  const videoUrl = '/videos/clip-' + clip + '.mp4'
+  const isPacingSample = clip === 'pacing'
+  const videoUrl = isPacingSample ? '/videos/pacing-60fps.mp4' : '/videos/clip-' + clip + '.mp4'
   return {
     slug, player, stage, videoUrl,
-    title: player + ' · ' + stage,
+    title: isPacingSample ? 'Mẫu 60 FPS · ' + player + ' (demo)' : player + ' · ' + stage,
     source: {
       kind: 'demo',
       reference: videoUrl,
-      note: 'Video lấy từ Lab 5 Exercise để minh họa. Nhãn tuyển thủ, vòng đấu, mẫu telemetry và baseline là dữ liệu mô phỏng.',
+      note: isPacingSample
+        ? 'Mẫu video tổng hợp 60 FPS để đo playback. Nhãn, mẫu telemetry và baseline là dữ liệu mô phỏng.'
+        : 'Video lấy từ Lab 5 Exercise để minh họa. Nhãn tuyển thủ, vòng đấu, mẫu telemetry và baseline là dữ liệu mô phỏng.',
     },
     publication,
     clip: { capturedAt: null, precision: 'relative', source: videoUrl },

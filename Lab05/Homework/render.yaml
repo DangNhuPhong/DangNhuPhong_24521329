@@ -11,7 +11,7 @@ services:
         - Lab05/Homework/**
     envVars:
       - key: NODE_VERSION
-        value: "24.12.0"
+        value: "24.24.0"
       - key: SERVE_FRONTEND
         value: "true"
       - key: TRUST_PROXY_HOPS

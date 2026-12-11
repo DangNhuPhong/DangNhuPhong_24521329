@@ -24,6 +24,7 @@ export default function AppealPreviewDialog({ data, close }) {
   }, [])
 
   return <dialog ref={dialog} aria-labelledby="appeal-heading" className="appeal-dialog panel"
+    onClose={(event) => { if (!event.currentTarget.open) close(false) }}
     onCancel={(event) => {
       event.preventDefault()
       close(false)

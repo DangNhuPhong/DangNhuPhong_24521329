@@ -14,9 +14,14 @@ export function useDraftTool() {
       confirm(data, signal) {
         if (signal.aborted) return false
         return new Promise((resolve) => {
+          let settled = false
           function close(approved) {
+            if (settled) return
+            settled = true
             signal.removeEventListener('abort', abort)
-            if (!lifecycle.signal.aborted) setPreview(null)
+            if (!lifecycle.signal.aborted) {
+              setPreview((current) => current?.close === close ? null : current)
+            }
             resolve(approved)
           }
           const abort = () => close(false)
