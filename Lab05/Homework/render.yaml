@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: lab05-homework-24521329
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix Lab05/Homework/frontend ci --include=dev && npm --prefix Lab05/Homework/frontend run build && npm --prefix Lab05/Homework/backend ci --omit=dev
+    startCommand: npm --prefix Lab05/Homework/backend start
+    healthCheckPath: /api/health
+    buildFilter:
+      paths:
+        - Lab05/Homework/**
+    envVars:
+      - key: NODE_VERSION
+        value: "24.12.0"
+      - key: SERVE_FRONTEND
+        value: "true"
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      - key: MONGODB_DB
+        value: lab5_homework
+      - key: MONGODB_URI
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: GOOGLE_APPLICATION_CREDENTIALS
+        value: /etc/secrets/firebase-admin.json
+      - key: PUSHER_APP_ID
+        sync: false
+      - key: PUSHER_KEY
+        sync: false
+      - key: PUSHER_SECRET
+        sync: false
+      - key: PUSHER_CLUSTER
+        sync: false
+      - key: VITE_FIREBASE_API_KEY
+        sync: false
+      - key: VITE_FIREBASE_AUTH_DOMAIN
+        sync: false
+      - key: VITE_FIREBASE_PROJECT_ID
+        sync: false
+      - key: VITE_FIREBASE_APP_ID
+        sync: false
+      - key: VITE_PUSHER_KEY
+        sync: false
+      - key: VITE_PUSHER_CLUSTER
+        sync: false

@@ -37,23 +37,23 @@ reels.get('/', reelReadLimit, async (req, res) => {
   return res.json({ items, total, page, limit })
 })
 
-reels.param('id', (_req, res, next, id) => {
-  if (!mongoose.isObjectIdOrHexString(id)) return res.status(400).json({ error: 'Invalid reel ID' })
+function validateReelId(req, res, next) {
+  if (!mongoose.isObjectIdOrHexString(req.params.id)) return res.status(400).json({ error: 'Invalid reel ID' })
   return next()
-})
+}
 
-reels.get('/:id/telemetry', reelReadLimit, async (req, res) => {
+reels.get('/:id/telemetry', reelReadLimit, validateReelId, async (req, res) => {
   const reel = await EvidenceReel.findById(req.params.id).select('telemetry source baselines').lean()
   if (!reel) return res.status(404).json({ error: 'Reel not found' })
   return res.json({ reelId: reel._id, telemetry: reel.telemetry, source: reel.source, baselines: reel.baselines })
 })
 
-reels.get('/:id/timeline', reelReadLimit, async (req, res) => {
+reels.get('/:id/timeline', reelReadLimit, validateReelId, async (req, res) => {
   const reel = await EvidenceReel.findById(req.params.id).select('publication clip').lean()
   if (!reel) return res.status(404).json({ error: 'Reel not found' })
   const { publication, clip } = reel
   return res.json({ publication, clip, comparison: compareTimeline(publication, clip) })
 })
 
-reels.patch('/:id/endorse', verifyFirebaseToken, endorse(200))
-reels.post('/:id/signatures', verifyFirebaseToken, endorse(201))
+reels.patch('/:id/endorse', verifyFirebaseToken, validateReelId, endorse(200))
+reels.post('/:id/signatures', verifyFirebaseToken, validateReelId, endorse(201))

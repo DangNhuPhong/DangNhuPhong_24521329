@@ -1,5 +1,5 @@
-import { initializeApp } from 'firebase/app'
-import { getAuth, GoogleAuthProvider } from 'firebase/auth'
+import { initializeApp } from '@firebase/app'
+import { getAuth, GoogleAuthProvider } from '@firebase/auth'
 
 const env = import.meta.env
 const config = {

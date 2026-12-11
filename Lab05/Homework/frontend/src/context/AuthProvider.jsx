@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth'
+import { onAuthStateChanged, signInWithPopup, signOut } from '@firebase/auth'
 import { AuthContext } from './authContext.js'
 import { auth, googleProvider } from '../lib/firebase.js'
 
