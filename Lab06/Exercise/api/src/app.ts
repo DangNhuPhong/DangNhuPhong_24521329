@@ -1,16 +1,33 @@
 import express from 'express';
+import { bearerGuard, verifyFirebase } from './auth.js';
+import { CreatePostSchema, SignSchema } from './contracts.js';
 import { Post, serializePost } from './post.js';
 
 export const loadPosts = async () => (
   await Post.find().sort({ createdAt: -1, _id: -1 }).limit(20).lean()
 ).map(serializePost);
 
-export function createApp(listPosts = loadPosts) {
+export function createApp(listPosts = loadPosts, verify = verifyFirebase) {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '16kb' }));
   app.get('/api/health', (_req, res) => { res.json({ status: 'ok' }); });
   app.get('/api/v2/posts', async (_req, res) => { res.json({ items: await listPosts() }); });
+  const auth = bearerGuard(verify);
+  app.post('/api/v2/media/sign', auth, (req, res) => {
+    if (!SignSchema.safeParse(req.body).success) {
+      res.status(400).json({ error: 'Invalid image metadata' });
+      return;
+    }
+    res.status(503).json({ error: 'Media service is not configured' });
+  });
+  app.post('/api/v2/posts', auth, (req, res) => {
+    if (!CreatePostSchema.safeParse(req.body).success) {
+      res.status(400).json({ error: 'Invalid post data' });
+      return;
+    }
+    res.status(503).json({ error: 'Post creation is not configured' });
+  });
   const errors: express.ErrorRequestHandler = (error, _req, res, _next) => {
     const status = [400, 413].includes(error.status) ? error.status : 500;
     res.status(status).json({ error: status === 500 ? 'Internal server error' : 'Invalid request body' });
