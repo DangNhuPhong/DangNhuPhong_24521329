@@ -4,7 +4,7 @@ import { demoReels } from './data/demoReels.js'
 import { EvidenceReel } from './models/EvidenceReel.js'
 
 if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is required')
-await mongoose.connect(process.env.MONGODB_URI)
+await mongoose.connect(process.env.MONGODB_URI, { dbName: process.env.MONGODB_DB || undefined })
 try {
   await EvidenceReel.createIndexes()
   for (const reel of demoReels) {
