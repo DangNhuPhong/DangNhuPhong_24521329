@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { AuthProvider } from './auth/AuthProvider';
 import { AccountControls } from './auth/AccountControls';
 import { EvidenceUploadForm, type Draft } from './components/EvidenceUploadForm';
@@ -6,28 +5,16 @@ import { StoriesStrip } from './components/StoriesStrip';
 import { PostStream } from './components/PostStream';
 import { stories } from './fixtures/feed';
 
-import { FeedSchema, type Post } from './types/post';
-import { request } from './lib/request';
+import { mergePosts } from './hooks/mergePosts';
+import { usePusherDelta } from './hooks/usePusherDelta';
 
 function Feed() {
-  const [posts, setPosts] = useState<Post[]>([]);
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
-  useEffect(() => {
-    const controller = new AbortController();
-    void request('/api/v2/posts', FeedSchema, { signal: controller.signal }).then(({ items }) => {
-      if (controller.signal.aborted) return;
-      setPosts(items);
-      setStatus('ready');
-    }).catch(() => {
-      if (!controller.signal.aborted) setStatus('error');
-    });
-    return () => controller.abort();
-  }, []);
+  const { posts, setPosts, status } = usePusherDelta();
   function addPost(draft: Draft) {
-    setPosts((current) => [{
+    setPosts((current) => mergePosts(current, [{
       _id: crypto.randomUUID(), authorUid: 'fixture-local', username: 'Mô phỏng',
       caption: draft.caption, mediaUrl: null, createdAt: new Date().toISOString(),
-    }, ...current]);
+    }]));
   }
   return <main className="shell">
     <header className="page-header"><h1>Bảng tin bằng chứng</h1><AccountControls /></header>
