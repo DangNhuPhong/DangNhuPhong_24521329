@@ -1,0 +1,51 @@
+name: Lab 06 Exercise CI
+on:
+  push:
+    paths:
+      - 'Lab06/Exercise/**'
+      - '.github/workflows/lab06-exercise-ci.yml'
+  pull_request:
+    paths:
+      - 'Lab06/Exercise/**'
+      - '.github/workflows/lab06-exercise-ci.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Lab06/Exercise
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: Lab06/Exercise/**/package-lock.json
+      - name: Install packages
+        run: |
+          npm --prefix web ci
+          npm --prefix api ci
+          npm --prefix mcp-audit-server ci
+      - name: Verify packages
+        run: |
+          set -e
+          for package in web api mcp-audit-server; do
+            npm --prefix "$package" run typecheck
+            npm --prefix "$package" run lint
+            npm --prefix "$package" test
+          done
+      - name: Build web
+        run: npm --prefix web run build
+      - name: Install Chromium
+        working-directory: Lab06/Exercise/web
+        run: npx playwright install --with-deps chromium
+      - name: Browser E2E
+        run: npm --prefix web run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: lab06-playwright-failure
+          path: Lab06/Exercise/web/test-results/
+          if-no-files-found: ignore
