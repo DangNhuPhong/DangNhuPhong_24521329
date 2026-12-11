@@ -22,3 +22,14 @@
   overflow-wrap: anywhere;
 }
 .sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+.reel-hud { display: flex; gap: .5rem 1rem; flex-wrap: wrap; align-items: center; margin-block: .6rem; }
+.reel-hud dl { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0; }
+.reel-hud dl div { padding: .35rem .5rem; background: #161f30; border-radius: .3rem; }
+.reel-hud dt { color: #bdc9de; font-size: .84rem; }
+.reel-hud dd { margin: 0; font-variant-numeric: tabular-nums; }
+.reel-badge { color: #a9f5d0; font-weight: 700; }
+.reel-badge[data-state="DESYNC"] { color: #ffb9b0; }
+.reel-badge[data-state="MARGINAL"] { color: #eed67a; }
+.reel-ticker { inline-size: 1.25rem; block-size: .25rem; background: currentColor; animation: reel-tick 1s ease-in-out infinite alternate; }
+@keyframes reel-tick { from { opacity: .4; transform: scaleX(.55); } to { opacity: 1; transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .reel-ticker { animation: none; } }
