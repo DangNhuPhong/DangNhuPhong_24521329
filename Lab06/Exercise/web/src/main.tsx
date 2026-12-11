@@ -1,3 +1,8 @@
+import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import App from './App';
+import './index.css';
 
-createRoot(document.getElementById('root')!).render(<h1>Lab 06</h1>);
+const container = document.getElementById('root');
+if (!container) throw new Error('Missing root element');
+createRoot(container).render(<StrictMode><App /></StrictMode>);
