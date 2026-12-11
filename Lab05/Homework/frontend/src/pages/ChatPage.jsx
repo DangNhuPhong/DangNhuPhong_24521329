@@ -1,10 +1,12 @@
-import { useReducer, useState } from 'react'
+import { useReducer, useRef, useState } from 'react'
 import { useAuth } from '../context/authContext.js'
 import RealtimeProvider from '../context/RealtimeProvider.jsx'
 import { useRealtimeRoom } from '../hooks/useRealtimeRoom.js'
 import { mergeMessages } from '../lib/chatReducer.js'
 import { rooms } from '../lib/rooms.js'
 import ChatComposer from '../components/ChatComposer.jsx'
+
+import '../styles/Chat.css'
 
 export default function ChatPage() {
   const { user } = useAuth()
@@ -18,22 +20,34 @@ export default function ChatPage() {
 
 function Workspace({ user }) {
   const [room, setRoom] = useState(rooms[0])
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const drawerToggle = useRef(null)
+  const heading = useRef(null)
   const [byRoom, dispatch] = useReducer(mergeMessages, {})
   const messages = byRoom[room.id] ?? []
-  return <div className="chat-layout">
-    <aside aria-label="Phòng chat">
+  function chooseRoom(item) {
+    setRoom(item)
+    setDrawerOpen(false)
+    if (drawerToggle.current.getClientRects().length) heading.current.focus()
+  }
+
+  return <div className="chat-workspace-container"><div className="chat-layout">
+    <button type="button" className="drawer-toggle" ref={drawerToggle}
+      aria-controls="chat-drawer" aria-expanded={drawerOpen}
+      onClick={() => setDrawerOpen((open) => !open)}>Phòng chat</button>
+    <aside id="chat-drawer" className="chat-drawer panel" aria-label="Phòng chat" data-open={drawerOpen}>
       {rooms.map((item) => <button type="button" key={item.id}
-        aria-pressed={item.id === room.id} onClick={() => setRoom(item)}>
+        className="chat-room-btn" aria-pressed={item.id === room.id} onClick={() => chooseRoom(item)}>
         {item.title}
       </button>)}
     </aside>
-    <section>
-      <h2>{room.title}</h2>
+    <section className="chat-room panel">
+      <h2 tabIndex={-1} ref={heading}>{room.title}</h2>
       <p>{room.description}</p>
       {user ? <RoomSession key={room.id} {...{ room, user, messages, dispatch }} /> :
         <p>Đăng nhập Google để đọc và gửi tin nhắn.</p>}
     </section>
-  </div>
+  </div></div>
 }
 
 function RoomSession({ room, user, messages, dispatch }) {
