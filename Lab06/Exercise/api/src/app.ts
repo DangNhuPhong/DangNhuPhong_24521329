@@ -1,5 +1,6 @@
 import express from 'express';
 import { ApiError } from './httpError.js';
+import { createPost } from './publish.js';
 import { issueUpload } from './media.js';
 import { bearerGuard, verifyFirebase, type Identity } from './auth.js';
 import { CreatePostSchema, SignSchema } from './contracts.js';
@@ -9,7 +10,7 @@ export const loadPosts = async () => (
   await Post.find().sort({ createdAt: -1, _id: -1 }).limit(20).lean()
 ).map(serializePost);
 
-export function createApp(listPosts = loadPosts, verify = verifyFirebase, issue = issueUpload) {
+export function createApp(listPosts = loadPosts, verify = verifyFirebase, issue = issueUpload, publish = createPost) {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '16kb' }));
@@ -25,12 +26,15 @@ export function createApp(listPosts = loadPosts, verify = verifyFirebase, issue 
     const user: Identity = res.locals.user;
     res.json(await issue(user.uid, input.data));
   });
-  app.post('/api/v2/posts', auth, (req, res) => {
-    if (!CreatePostSchema.safeParse(req.body).success) {
+  app.post('/api/v2/posts', auth, async (req, res) => {
+    const input = CreatePostSchema.safeParse(req.body);
+    if (!input.success) {
       res.status(400).json({ error: 'Invalid post data' });
       return;
     }
-    res.status(503).json({ error: 'Post creation is not configured' });
+    const user: Identity = res.locals.user;
+    const result = await publish(user, input.data);
+    res.status(result.status).json(result.post);
   });
   const errors: express.ErrorRequestHandler = (error, _req, res, _next) => {
     if (error instanceof ApiError) {
