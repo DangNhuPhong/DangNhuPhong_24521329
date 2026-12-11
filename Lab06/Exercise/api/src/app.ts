@@ -14,11 +14,11 @@ export const loadPosts = async () => (
 export function createApp(listPosts = loadPosts, verify = verifyFirebase, issue = issueUpload, publish = createPost, saveAvatar = storeAvatar) {
   const app = express();
   app.disable('x-powered-by');
-  app.use(express.json({ limit: '16kb' }));
+  const json = express.json({ limit: '16kb' });
   app.get('/api/health', (_req, res) => { res.json({ status: 'ok' }); });
   app.get('/api/v2/posts', async (_req, res) => { res.json({ items: await listPosts() }); });
   const auth = bearerGuard(verify);
-  app.post('/api/v2/media/sign', auth, async (req, res) => {
+  app.post('/api/v2/media/sign', auth, json, async (req, res) => {
     const input = SignSchema.safeParse(req.body);
     if (!input.success) {
       res.status(400).json({ error: 'Invalid image metadata' });
@@ -27,7 +27,7 @@ export function createApp(listPosts = loadPosts, verify = verifyFirebase, issue 
     const user: Identity = res.locals.user;
     res.json(await issue(user.uid, input.data));
   });
-  app.post('/api/v2/posts', auth, async (req, res) => {
+  app.post('/api/v2/posts', auth, json, async (req, res) => {
     const input = CreatePostSchema.safeParse(req.body);
     if (!input.success) {
       res.status(400).json({ error: 'Invalid post data' });
@@ -38,7 +38,8 @@ export function createApp(listPosts = loadPosts, verify = verifyFirebase, issue 
     res.status(result.status).json(result.post);
   });
   app.post('/api/v2/media/avatar', auth, limitAvatar, avatarUpload, createAvatar(saveAvatar));
-  const errors: express.ErrorRequestHandler = (error, _req, res, _next) => {
+  const errors: express.ErrorRequestHandler = (error, _req, res, next) => {
+    if (res.headersSent) { next(error); return; }
     if (error instanceof ApiError) {
       res.status(error.status).json({ error: error.message });
       return;

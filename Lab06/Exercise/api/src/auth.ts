@@ -1,9 +1,9 @@
 import { applicationDefault, getApps, initializeApp } from 'firebase-admin/app';
-import { getAuth, type DecodedIdToken } from 'firebase-admin/auth';
+import { getAuth } from 'firebase-admin/auth';
 import type { RequestHandler } from 'express';
 
 export interface Identity { uid: string; username: string }
-export type VerifyToken = (token: string) => Promise<DecodedIdToken>;
+export type VerifyToken = (token: string) => Promise<{ uid: string; name?: unknown }>;
 
 export const verifyFirebase: VerifyToken = (token) => {
   const projectId = process.env.FIREBASE_PROJECT_ID;

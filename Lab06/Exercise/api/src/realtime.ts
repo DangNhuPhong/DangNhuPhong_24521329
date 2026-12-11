@@ -19,12 +19,24 @@ export function startRealtime() {
     while (!stop.signal.aborted) {
       try {
         stream = open(resumeAfter);
-        for await (const change of stream) {
-          if (stop.signal.aborted) break;
+        while (!stop.signal.aborted) {
+          const change = await stream.next();
+          if (!change || stop.signal.aborted) break;
           if (change.operationType !== 'insert') continue;
-          await pusher.trigger('posts', 'inserted', serializePost(change.fullDocument));
-          resumeAfter = change._id;
-          backoff = 1_000;
+          const post = serializePost(change.fullDocument);
+          let publishDelay = 1_000;
+          while (!stop.signal.aborted) {
+            try {
+              await pusher.trigger('posts', 'inserted', post);
+              resumeAfter = change._id;
+              backoff = 1_000;
+              break;
+            } catch {
+              console.error('Pusher publish failed; retrying pending post');
+              await delay(publishDelay, undefined, { signal: stop.signal }).catch(() => undefined);
+              publishDelay = Math.min(publishDelay * 2, 30_000);
+            }
+          }
         }
       } catch {
         if (!stop.signal.aborted) console.error('Realtime stream or publish failed; retrying');

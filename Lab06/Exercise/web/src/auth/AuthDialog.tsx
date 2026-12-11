@@ -31,6 +31,7 @@ export function AuthDialog() {
       if ('username' in input.data) {
         const account = await createUserWithEmailAndPassword(auth, email, password);
         await updateProfile(account.user, { displayName: String(input.data.username) });
+        await account.user.getIdToken(true);
       } else {
         await signInWithEmailAndPassword(auth, email, password);
       }
@@ -56,7 +57,7 @@ export function AuthDialog() {
         {register && <><label htmlFor={id + '-name'}>Tên hiển thị</label>
           <input id={id + '-name'} name="username" autoComplete="nickname" required /></>}
         <label htmlFor={id + '-email'}>Email</label>
-        <input id={id + '-email'} name="email" type="email" autoComplete="username" required />
+        <input id={id + '-email'} name="email" type="email" autoComplete="username" autoFocus required />
         <label htmlFor={id + '-password'}>Mật khẩu</label>
         <input id={id + '-password'} name="password" type="password"
           autoComplete={register ? 'new-password' : 'current-password'} required />

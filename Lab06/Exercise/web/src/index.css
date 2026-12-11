@@ -16,9 +16,9 @@ h3 { font-size: 1rem; }
 .stories { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; list-style: none; padding: 0; margin: 0 0 1.5rem; }
 .stories li { padding: 1rem; border: 1px solid #95c4c2; border-radius: .85rem; background: #d6eae8; }
 summary { cursor: pointer; font-weight: 700; }
-.feed { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
-.compose { grid-column: 2; grid-row: 1; }
-.feed > section { grid-column: 1; grid-row: 1; }
+.feed { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem; align-items: start; }
+.compose { grid-column: 1; grid-row: 1; }
+.feed > section { grid-column: 2; grid-row: 1; }
 .card { background: white; border: 1px solid #b9cacc; border-radius: .85rem; padding: 1rem; }
 .stream, form { display: grid; gap: .75rem; }
 .compose h2 { margin-bottom: 0; }
