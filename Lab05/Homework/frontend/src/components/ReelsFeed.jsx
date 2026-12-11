@@ -10,7 +10,7 @@ function switchVideo(active, video, videos) {
   if (video) void video.play().catch(() => {})
 }
 
-export default function ReelsFeed({ reels }) {
+export default function ReelsFeed({ reels, endorsementFor }) {
   const feed = useRef(null)
   const active = useRef(null)
   const dispatch = useAppDispatch()
@@ -71,6 +71,6 @@ export default function ReelsFeed({ reels }) {
 
   return <div className="reel-feed" ref={feed} tabIndex={0} aria-label="Video cuộn dọc">
     {reels.map((reel) => <ReelCard key={reel._id} reel={reel}
-      active={selected === reel._id} playing={playing} onToggle={toggle} />)}
+      active={selected === reel._id} playing={playing} onToggle={toggle} endorsement={endorsementFor(reel)} />)}
   </div>
 }

@@ -2,6 +2,9 @@ import { Router } from 'express'
 import mongoose from 'mongoose'
 import { EvidenceReel } from '../models/EvidenceReel.js'
 
+import { endorse } from '../endorse.js'
+import { verifyFirebaseToken } from '../middleware/verifyFirebaseToken.js'
+
 export const reels = Router()
 const summary = 'title player stage videoUrl endorsements source'
 
@@ -35,3 +38,6 @@ reels.get('/:id/telemetry', async (req, res) => {
   if (!reel) return res.status(404).json({ error: 'Reel not found' })
   return res.json({ reelId: reel._id, telemetry: reel.telemetry, source: reel.source, baselines: reel.baselines })
 })
+
+reels.patch('/:id/endorse', verifyFirebaseToken, endorse(200))
+reels.post('/:id/signatures', verifyFirebaseToken, endorse(201))

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { api } from '../lib/api.js'
+import EndorseButton from './EndorseButton.jsx'
 import RecoilTelemetryHud from './RecoilTelemetryHud.jsx'
 
-export default function ReelCard({ reel, active, playing, onToggle }) {
+export default function ReelCard({ reel, active, playing, onToggle, endorsement }) {
   const video = useRef(null)
   const [result, setResult] = useState(null)
   useEffect(() => {
@@ -25,6 +26,7 @@ export default function ReelCard({ reel, active, playing, onToggle }) {
       <button type="button" onClick={onToggle}>
         {active && playing ? 'Tạm dừng' : 'Phát'} <span className="sr-only">{reel.title}</span>
       </button>
+      <EndorseButton reel={reel} {...endorsement} />
     </div>
   </article>
 }

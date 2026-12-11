@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { useAuth } from '../context/authContext.js'
 import { useAppDispatch, useAppState } from '../context/appContexts.js'
 import { useReels } from '../hooks/useReels.js'
 import { selectReels } from '../lib/reelFilters.js'
@@ -6,6 +8,27 @@ import ReelsFeed from '../components/ReelsFeed.jsx'
 import '../styles/Reels.css'
 
 export default function ReelsPage() {
+  const { user } = useAuth()
+  return <ReelsContent key={user?.uid ?? 'guest'} />
+}
+
+function ReelsContent() {
+  const [signed, setSigned] = useState({})
+  const [counts, setCounts] = useState({})
+  function onCount(id, count) {
+    setCounts((current) => ({ ...current, [id]: count }))
+  }
+  function endorsementFor(reel) {
+    return {
+      count: counts[reel._id] ?? reel.endorsements,
+      signed: Boolean(signed[reel._id]),
+      onCount,
+      onEndorsed(id, count) {
+        setSigned((current) => ({ ...current, [id]: true }))
+        if (count !== undefined) onCount(id, count)
+      },
+    }
+  }
   const state = useAppState()
   const dispatch = useAppDispatch()
   const { reels, loading, error } = useReels()
@@ -30,6 +53,6 @@ export default function ReelsPage() {
     {loading && <p role="status">Đang tải reel…</p>}
     {error && <p role="alert" className="error">{error}</p>}
     {!loading && !error && !visible.length && <p>Không có reel phù hợp.</p>}
-    {visible.length > 0 && <ReelsFeed key={visible.map((reel) => reel._id).join(',')} reels={visible} />}
+    {visible.length > 0 && <ReelsFeed key={visible.map((reel) => reel._id).join(',')} reels={visible} endorsementFor={endorsementFor} />}
   </section>
 }
