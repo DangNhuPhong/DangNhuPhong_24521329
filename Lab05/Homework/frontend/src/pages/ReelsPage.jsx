@@ -2,6 +2,9 @@ import { useAppDispatch, useAppState } from '../context/appContexts.js'
 import { useReels } from '../hooks/useReels.js'
 import { selectReels } from '../lib/reelFilters.js'
 
+import ReelsFeed from '../components/ReelsFeed.jsx'
+import '../styles/Reels.css'
+
 export default function ReelsPage() {
   const state = useAppState()
   const dispatch = useAppDispatch()
@@ -27,6 +30,6 @@ export default function ReelsPage() {
     {loading && <p role="status">Đang tải reel…</p>}
     {error && <p role="alert" className="error">{error}</p>}
     {!loading && !error && !visible.length && <p>Không có reel phù hợp.</p>}
-    {visible.length > 0 && <ul>{visible.map((reel) => <li key={reel._id}>{reel.title}</li>)}</ul>}
+    {visible.length > 0 && <ReelsFeed key={visible.map((reel) => reel._id).join(',')} reels={visible} />}
   </section>
 }
