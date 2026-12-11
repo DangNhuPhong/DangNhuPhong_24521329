@@ -42,3 +42,8 @@ a { color: var(--accent); }
 .field { display: grid; gap: .4rem; margin-block: .8rem; }
 .panel { padding: 1rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--panel); }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.appeal-dialog { max-inline-size: min(38rem, calc(100% - 2rem)); color: #f8fafc; overflow-wrap: anywhere; }
+.appeal-dialog::backdrop { background: #050912d9; }
+.appeal-dialog dt { color: var(--muted); }
+.appeal-dialog dd { margin: .25rem 0 .7rem; }
